@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Tourist Safety System</title>
+
+  <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/uicons-regular-rounded/css/uicons-regular-rounded.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ========== Your original CSS code is here ========== */
+
+    /* ========== RESET & BASE ========== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #f7f0e6;
+      color: #111;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ========== HEADER ========== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 60px;
+      background: transparent;
+      position: relative; /* Added for mobile menu positioning */
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 20px;
+    }
+
+    nav {
+      display: flex;
+      gap: 40px;
+    }
+
+    nav a {
+      font-size: 15px;
+      font-weight: 500;
+      color: #111;
+      transition: color 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #22c55e;
+    }
+
+    .nav-right {
+      display: flex;
+      gap: 15px;
+      align-items: center;
+    }
+
+    .nav-btn {
+      border: 1px solid #ccc;
+      padding: 8px 16px;
+      border-radius: 50px;
+      background: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .donate-btn {
+      background: #fff;
+      border: 1px solid #ccc;
+      font-weight: 700;
+    }
+
+    /* ========== HERO SECTION (HOME) ========== */
+    .hero {
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero h1 {
+      font-size: 80px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .hero p {
+      margin-top: 20px;
+      font-size: 18px;
+      color: #444;
+    }
+
+    .hero-image {
+      display: inline-block;
+      margin: 0 10px;
+      width: 280px;
+      height: 160px;
+      background: #ddd; /* Placeholder */
+      border-radius: 40px;
+    }
+
+    .buttons {
+      margin-top: 40px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .primary-btn {
+      background: #22c55e;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .primary-btn:hover {
+      background: #16a34a;
+    }
+
+    .secondary-btn {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .secondary-btn:hover {
+      background: #f3f4f6;
+    }
+
+    /* ========== FOOTER (HOME) ========== */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 40px 60px;
+      font-size: 14px;
+      color: #444;
+    }
+
+    .partners {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    /* ========== IMPACT PAGE ========== */
+    .impact {
+      text-align: center;
+      padding: 150px 20px;
+    }
+
+    .impact .small-text {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      margin-bottom: 10px;
+      background: #fff;
+      padding: 5px 12px;
+      border-radius: 12px;
+    }
+
+    .impact h2 {
+      font-size: 36px;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    .impact h1 {
+      font-size: 80px;
+      font-weight: 800;
+      color: #22c55e;
+      margin-bottom: 10px;
+    }
+
+    /* ========== REGISTRATION PAGE ========== */
+    .register-form {
+      max-width: 500px;
+      margin: 100px auto;
+      background: #fff;
+      padding: 40px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .register-form h2 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .toggle {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .toggle button {
+      padding: 10px 20px;
+      border: 1px solid #ccc;
+      background: #f8f8f8;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .toggle .active {
+      background: #22c55e;
+      color: #fff;
+      border-color: #22c55e;
+    }
+
+    .amounts {
+      display: flex;
+      justify-content: space-between;
+      margin: 20px 0;
+    }
+
+    .amounts button {
+      flex: 1;
+      margin: 0 5px;
+      padding: 15px 0;
+      border: 1px solid #ccc;
+      background: #fafafa;
+      border-radius: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .amounts button:hover {
+      background: #f3f4f6;
+    }
+
+    .register-form input[type="text"] {
+      width: 100%;
+      padding: 15px;
+      margin: 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 12px;
+      font-size: 15px;
+    }
+
+    .register-form label {
+      display: block;
+      text-align: left;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+
+    .register-form .buttons {
+      display: flex;
+      gap: 15px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    /* ========== SOS BUTTON (Homepage) ========== */
+    .sos-btn {
+      background: #dc2626; /* Red */
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      display: inline-block;
+    }
+
+    .sos-btn:hover {
+      background: #b91c1c; /* Darker red on hover */
+    }
+
+    /* ========== HERO REVEAL EFFECT ========== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero .content {
+      position: relative; /* stays in normal flow */
+      z-index: 2; /* keep it above hidden-content */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero .hidden-content {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(180deg, #fb9c84, #f06680, #812470);
+      color: white;
+      --x: 0px;
+      --y: 0px;
+      --size: 5px;
+      --mask: radial-gradient(circle at var(--x) var(--y), black var(--size), transparent 0);
+      -webkit-mask-image: var(--mask);
+      mask-image: var(--mask);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+
+    .hero .hidden-content {
+      background: linear-gradient(180deg, #fb9c84, #f06680, #812470);
+      color: white;
+      --x: 0px;
+      --y: 0px;
+      --size: 5px;
+      --mask: radial-gradient(circle at var(--x) var(--y), black var(--size), transparent 0);
+      -webkit-mask-image: var(--mask);
+      mask-image: var(--mask);
+      pointer-events: none;
+      visibility: hidden;
+    }
+    /* Hidden content text styling */
+    .hero .hidden-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      transform: scale(1.5);   /* enlarge background layer */
+    }
+
+    .hero .hidden-content h1 {
+      font-size: 140px;
+      font-weight: 900;
+      opacity: 0.1;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .hero .hidden-content p {
+      font-size: 32px;
+      opacity: 0.25;
+    }
+    /* Cursor Follower */
+    .cursor-circle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      background: #f87171;   /* red */
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+    }
+
+    /* Hero reveal effect */
+    .hero {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero .content {
+      position: relative;
+      z-index: 2; /* stays above hidden-content */
+      text-align: center;
+      padding: 100px 20px;
+    }
+
+    .hero .hidden-content {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 100px 20px;
+      background: linear-gradient(180deg, #fb9c84, #f06680, #812470);
+      color: white;
+      --x: 0px;
+      --y: 0px;
+      --size: 5px;
+      --mask: radial-gradient(circle at var(--x) var(--y), black var(--size), transparent 0);
+      -webkit-mask-image: var(--mask);
+      mask-image: var(--mask);
+      pointer-events: none;
+      visibility: hidden;
+    }
+
+    .hero .hidden-content h1 {
+      font-size: 120px;
+      font-weight: 900;
+      opacity: 0.1;
+      line-height: 1.1;
+    }
+
+    .hero .hidden-content p {
+      font-size: 28px;
+      opacity: 0.25;
+    }
+
+    /* Small cursor follower */
+    .cursor-circle {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 12px;
+      height: 12px;
+      background: #dc2626;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      opacity: 0; /* start invisible */
+    }
+
+    /* Floating SOS button */
+    .sos-float {
+      position: fixed;
+      top: 80px;       /* adjust distance from top */
+      right: 40px;     /* adjust distance from right */
+      width: 129px;
+      height: 123px;
+      background: #dc2626; /* red */
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-decoration: none;
+      z-index: 10000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    .sos-float:hover {
+      background: #b91c1c;
+      transform: scale(1.1);
+    }
+
+    /* Base nav button */
+    .nav-btn {
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      padding: 10px 20px;
+      border-radius: 50px;
+      background: white;
+      border: 1px solid #ddd;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+
+    /* Fill effect layer */
+    .nav-btn::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0%;
+      height: 100%;
+      background: #dc2626; /* red fill */
+      z-index: -1;
+      transition: width 0.4s ease;
+    }
+
+    /* On hover → fill expands */
+    .nav-btn:hover::before {
+      width: 100%;
+    }
+
+    /* Make text/icon turn white when filled */
+    .nav-btn:hover {
+      color: white;
+    }
+
+    /* Call button fill (red) */
+    .nav-btn:first-child::before {
+      background: #f1d59a;
+    }
+
+    /* Join button fill (blue) */
+    .donate-btn::before {
+      background: #76a0fc;
+    }
+    
+    /* ========== NEW RESPONSIVE STYLES ========== */
+    
+    /* The Hamburger Button */
+    .hamburger {
+      display: none; /* Hidden on desktop */
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .hamburger .bar {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px auto;
+      background-color: #111;
+      transition: all 0.3s ease-in-out;
+    }
+
+    /* Mobile Menu Dropdown */
+    .nav-links {
+      /* Added a new class to your nav element for targeting */
+      display: flex;
+    }
+    
+    .nav-links.active {
+      display: flex !important;
+    }
+
+    @media (max-width: 768px) {
+      .logo {
+        position: relative;
+        z-index: 110; /* Keep logo on top of the menu */
+      }
+      
+      .nav-links {
+        display: none; /* Hide the menu by default on mobile */
+        flex-direction: column;
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: #f7f0e6; /* Same as body background */
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        padding-top: 80px; /* To prevent overlap with header */
+        z-index: 100;
+      }
+      
+      .nav-links a {
+        padding: 15px 0;
+        text-align: center;
+        border-bottom: 1px solid #ddd;
+      }
+      
+      .nav-links a:last-child {
+        border-bottom: none;
+      }
+      
+      .nav-right {
+        display: none; /* Hide on mobile */
+      }
+      
+      /* Show hamburger on mobile */
+      .hamburger {
+        display: block;
+        position: relative;
+        z-index: 110;
+      }
+    }
+  </style>
+</head>
+<body>
+    
+  <header>
+    <a class="sos-float">SOS</a>
+
+    <a href="#" class="logo">SMART TOURIST SAFETY</a>
+
+    <nav class="nav-links"> <a href="#home">HOME</a>
+      <a href="#impact">CAPABILITIES</a>
+      <a href="#news">UPDATES</a>
+      <a href="#register">REGISTER</a>
+    </nav>
+    <div class="nav-right">
+      <button class="nav-btn"><i class="fi fi-rr-phone-call"></i></button>
+      <a href="#register" class="nav-btn donate-btn">JOIN</a>
+    </div>
+
+    <button class="hamburger" id="hamburger">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
+
+  <section id="home" class="hero bg">
+  <div class="content">
+    <h1 class="reveal">
+      Smart Tourist<br>
+      Safety Monitoring<br>
+      & Incident Response
+    </h1>
+    <p class="reveal">
+      Using AI, Geo-Fencing & Blockchain-based Digital ID to protect travelers worldwide.
+    </p>
+    <div class="buttons reveal">
+      <a href="#impact" class="secondary-btn">LEARN MORE →</a>
+    </div>
+  </div>
+
+  <div class="hidden-content">
+    <h1>Emergency Response<br>Real-Time Alerts</h1>
+    <p>Stay safe worldwide with AI-powered monitoring</p>
+  </div>
+</section>
+
+<div class="cursor-circle"></div>
+
+  <section id="impact" class="impact reveal">
+    <p class="small-text">System Capabilities</p>
+    <h2>AI-Powered Monitoring, Secure Digital IDs,<br>and Real-Time Incident Response</h2>
+    <h1 class="counter">0</h1>
+    <p>Active Tourist Alerts Processed</p>
+  </section>
+
+  <section id="news" class="impact reveal">
+    <p class="small-text">Latest Updates</p>
+    <h2>Real-Time Safety Monitoring</h2>
+    <p>Allow location access to view your current position and nearby safety zones.</p>
+    <div id="map"></div>
+  </section>
+
+  <section id="register" class="register-form reveal">
+    <h2>Digital Tourist ID Registration</h2>
+    <p>Fill the details below to generate your temporary Blockchain-based Tourist ID.</p>
+
+    <label>Aadhaar / Passport Number</label>
+    <input type="text" placeholder="Enter Aadhaar or Passport Number" required>
+
+    <label>Trip Itinerary</label>
+    <input type="text" placeholder="Places to Visit (e.g., Guwahati, Shillong, Kaziranga)" required>
+    
+    <div style="display:flex; gap:10px;">
+      <div style="flex:1;">
+        <label>Trip Start Date</label>
+        <input type="date" required>
+      </div>
+      <div style="flex:1;">
+        <label>Trip End Date</label>
+        <input type="date" required>
+      </div>
+    </div>
+
+    <label>Emergency Contact Name</label>
+    <input type="text" placeholder="Contact Person Name" required>
+
+    <label>Emergency Contact Number</label>
+    <input type="text" placeholder="+91-XXXXXXXXXX" required>
+
+    <label>Current Location</label>
+    <input type="text" id="latitude" placeholder="Latitude" readonly>
+    <input type="text" id="longitude" placeholder="Longitude" readonly>
+
+    <div id="reg-map"></div>
+
+    <label><input type="checkbox" checked> I Agree to Digital ID Terms & Privacy Policy</label>
+
+    <div class="buttons">
+      <button class="primary-btn">GENERATE DIGITAL ID</button>
+      <button class="secondary-btn">SCAN EXISTING DIGITAL ID</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="partners reveal">
+      <span>AI Safety Labs</span>
+      <span>Geo-Fencing Authority</span>
+      <span>Blockchain ID Council</span>
+      <span>Tourism Security Network</span>
+    </div>
+    <div>© 2025 Smart Tourist Safety</div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+  
+  <script>
+    // Your existing GSAP animations and other JS
+    /***************************************
+     Hero intro animation
+    ***************************************/
+    gsap.from(".hero h1, .hero p, .hero .buttons", {
+      opacity: 0,
+      y: 80,
+      duration: 1.2,
+      stagger: 0.3,
+      ease: "power3.out"
+    });
+
+    /***************************************
+     Counter animation for Impact section
+    ***************************************/
+    const counter = document.querySelector(".counter");
+    if (counter) {
+      let count = { val: 0 };
+      gsap.to(count, {
+        val: 5000, 
+        duration: 3,
+        scrollTrigger: {
+          trigger: ".impact",
+          start: "top 80%",
+          once: true
+        },
+        onUpdate: () => {
+          counter.textContent = Math.floor(count.val);
+        }
+      });
+    }
+
+    // Animate text in Impact section
+    gsap.from(".impact h2, .impact p", {
+      opacity: 0,
+      y: 50,
+      duration: 1,
+      stagger: 0.2,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: ".impact",
+        start: "top 85%",
+        once: true
+      }
+    });
+
+
+    /***************************************
+     Hero Reveal Effect (big circle)
+    ***************************************/
+    let xTo = gsap.quickTo(".hidden-content", "--x", { duration: 0.4, ease: "power4.out" }),
+        yTo = gsap.quickTo(".hidden-content", "--y", { duration: 0.4, ease: "power4.out" });
+
+    let tl = gsap.timeline({ paused: true });
+    tl.to(".hidden-content", { "--size": 200, duration: 0.75, ease: "back.out(1.7)" });
+
+    const hero = document.querySelector(".hero");
+    let inHero = true;
+
+    function enableHeroEffect(e) {
+      if (!inHero) return;
+      gsap.set(".hidden-content", { autoAlpha: 1, "--x": e.pageX, "--y": e.pageY });
+      yTo(e.pageY);
+      xTo(e.pageX);
+    }
+
+    window.addEventListener("mousemove", enableHeroEffect);
+
+    hero.addEventListener("mouseenter", () => {
+      inHero = true;
+      tl.restart();
+    });
+    hero.addEventListener("mouseleave", () => {
+      inHero = false;
+      tl.reverse();
+    });
+
+    /***************************************
+     Cursor Follower (small dot outside hero)
+    ***************************************/
+    const cursor = document.querySelector(".cursor-circle");
+    if (cursor) {
+      const xDot = gsap.quickTo(cursor, "x", { duration: 0.25, ease: "power3.out" });
+      const yDot = gsap.quickTo(cursor, "y", { duration: 0.25, ease: "power3.out" });
+
+      window.addEventListener("mousemove", (e) => {
+        xDot(e.clientX);
+        yDot(e.clientY);
+
+        if (inHero) {
+          cursor.style.opacity = 0;
+        } else {
+          cursor.style.opacity = 1;
+        }
+      });
+    }
+
+    document.querySelector(".logo").addEventListener("click", function(e) {
+      e.preventDefault();
+      location.reload();
+    });
+
+
+    // ========== NEW JAVASCRIPT FOR THE HAMBURGER MENU ==========
+    document.addEventListener('DOMContentLoaded', function() {
+      const hamburger = document.getElementById('hamburger');
+      const navLinks = document.querySelector('.nav-links');
+
+      if (hamburger && navLinks) {
+        hamburger.addEventListener('click', function() {
+          navLinks.classList.toggle('active');
+        });
+      }
+    });
+
+  </script>
+</body>
+</html>
